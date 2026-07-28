@@ -1,0 +1,76 @@
+# ===========================
+# Dependencies
+# ===========================
+node_modules/
+.pnp
+.pnp.js
+
+# ===========================
+# Environment Variables (NEVER commit these)
+# ===========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===========================
+# Build outputs
+# ===========================
+dist/
+build/
+out/
+
+# ===========================
+# Logs
+# ===========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===========================
+# Runtime / OS
+# ===========================
+.DS_Store
+Thumbs.db
+*.pem
+
+# ===========================
+# Upload files (user data)
+# ===========================
+uploads/resumes/
+uploads/*.pdf
+uploads/*.doc
+uploads/*.docx
+
+# ===========================
+# IDE / Editor
+# ===========================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ===========================
+# Testing
+# ===========================
+coverage/
+.nyc_output/
+
+# ===========================
+# Prisma
+# ===========================
+prisma/dev.db
+prisma/dev.db-journal
+
+# ===========================
+# Misc
+# ===========================
+*.tsbuildinfo
