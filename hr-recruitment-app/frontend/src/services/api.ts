@@ -75,7 +75,7 @@ export const jobsAPI = {
 
 // Applications API
 export const applicationsAPI = {
-  apply: (data: FormData) => api.post('/applications/apply', data),
+  apply: (data: any) => api.post('/applications/apply', data),
   getMyApplications: (params?: any) => api.get('/applications/my-applications', { params }),
   getJobApplications: (jobId: string, params?: any) => api.get(`/applications/job/${jobId}`, { params }),
   updateStatus: (id: string, status: string, feedback?: string) => 

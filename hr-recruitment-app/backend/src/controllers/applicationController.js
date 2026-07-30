@@ -3,7 +3,7 @@ const { sendEmail } = require('../config/email');
 
 const applyToJob = async (req, res, next) => {
   try {
-    const { jobId, coverLetter } = req.body;
+    const { jobId, coverLetter, resumeBase64, resumeMimeType, resumeFileName } = req.body;
     const applicantId = req.user.id;
 
     const existingApplication = await prisma.application.findUnique({
@@ -23,22 +23,17 @@ const applyToJob = async (req, res, next) => {
       return res.status(404).json({ error: 'Job not found or not available' });
     }
 
+    // Build resumeUrl from base64 JSON payload (serverless-safe, no multer needed)
     let resumeUrl;
-    if (req.file) {
-      if (req.file.buffer) {
-        // Vercel memoryStorage: encode file as base64 data URI
-        const mimeType = req.file.mimetype || 'application/octet-stream';
-        resumeUrl = `data:${mimeType};base64,${req.file.buffer.toString('base64')}`;
-      } else {
-        // Local/Railway diskStorage: use file path
-        resumeUrl = `/uploads/resumes/${req.file.filename}`;
-      }
+    if (resumeBase64 && resumeMimeType) {
+      resumeUrl = `data:${resumeMimeType};base64,${resumeBase64}`;
     } else {
+      // Fall back to profile resume if no file uploaded
       resumeUrl = req.user.applicantProfile?.resumeUrl;
     }
 
     if (!resumeUrl) {
-      return res.status(400).json({ error: 'Resume is required' });
+      return res.status(400).json({ error: 'Resume is required. Please upload a resume file or save one to your profile.' });
     }
 
     const application = await prisma.application.create({

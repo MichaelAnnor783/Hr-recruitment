@@ -36,11 +36,21 @@ const JobDetailPage: React.FC = () => {
     if (!resumeFile) { setError('Please attach your resume'); return; }
     setApplying(true); setError('');
     try {
-      const fd = new FormData();
-      fd.append('jobId', id!);
-      fd.append('coverLetter', coverLetter);
-      fd.append('resume', resumeFile);
-      await applicationsAPI.apply(fd);
+      // Convert file to base64 so it can be sent as JSON (avoids multer/multipart issues on serverless)
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve((reader.result as string).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(resumeFile);
+      });
+
+      await applicationsAPI.apply({
+        jobId: id!,
+        coverLetter,
+        resumeBase64: base64,
+        resumeMimeType: resumeFile.type,
+        resumeFileName: resumeFile.name,
+      });
       setApplied(true); setShowForm(false);
     } catch (err: any) {
       setError(err?.response?.data?.error || err?.response?.data?.message || 'Failed to submit application');

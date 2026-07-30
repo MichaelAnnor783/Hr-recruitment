@@ -7,7 +7,7 @@ const {
 const { authenticate, authorize } = require('../middleware/auth');
 const upload = require('../middleware/upload');
 
-router.post('/apply', authenticate, authorize('APPLICANT'), upload.single('resume'), applyToJob);
+router.post('/apply', authenticate, authorize('APPLICANT'), applyToJob);
 router.get('/my-applications', authenticate, authorize('APPLICANT'), getMyApplications);
 router.get('/admin/all', authenticate, authorize('ADMIN'), getAdminApplications);
 router.get('/job/:jobId', authenticate, authorize('ADMIN'), getJobApplications);
