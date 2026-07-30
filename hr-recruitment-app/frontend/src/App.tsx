@@ -4,6 +4,7 @@ import { useAuth } from './context/AuthContext';
 import { Navbar } from './components/layout/Navbar';
 
 // ─── Lazy page imports ───────────────────────────────────────────────────────
+const HomePage = React.lazy(() => import('./pages/HomePage'));
 const LoginPage = React.lazy(() => import('./pages/LoginPage'));
 const RegisterPage = React.lazy(() => import('./pages/RegisterPage'));
 const JobsPage = React.lazy(() => import('./pages/JobsPage'));
@@ -56,7 +57,7 @@ const App: React.FC = () => {
       <React.Suspense fallback={<LoadingSpinner />}>
         <Routes>
           {/* Public */}
-          <Route path="/" element={<Navigate to="/jobs" replace />} />
+          <Route path="/" element={<HomePage />} />
 
           <Route path="/login" element={<GuestRoute><LoginPage /></GuestRoute>} />
           <Route path="/register" element={<GuestRoute><RegisterPage /></GuestRoute>} />

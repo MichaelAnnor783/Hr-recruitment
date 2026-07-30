@@ -81,9 +81,11 @@ app.use((req, res) => {
 // Global error handler
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log(`📁 Upload directory: ${path.join(__dirname, '..', process.env.UPLOAD_DIR || 'uploads')}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`📁 Upload directory: ${path.join(__dirname, '..', process.env.UPLOAD_DIR || 'uploads')}`);
+  });
+}
 
 module.exports = app;

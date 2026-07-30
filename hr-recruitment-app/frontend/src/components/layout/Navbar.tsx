@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Briefcase, Bell, User, Menu, X, LogOut, LayoutDashboard, FileText, Settings } from 'lucide-react';
+import { Briefcase, Bell, User, Menu, X, LogOut, LayoutDashboard, FileText, Home } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const { user, isAuthenticated, logout } = useAuth();
@@ -14,17 +14,18 @@ export const Navbar: React.FC = () => {
   };
 
   const applicantLinks = [
+    { to: '/', label: 'Home', icon: Home },
     { to: '/jobs', label: 'Browse Jobs', icon: Briefcase },
     { to: '/my-applications', label: 'My Applications', icon: FileText },
     { to: '/profile', label: 'Profile', icon: User },
   ];
 
   const adminLinks = [
+    { to: '/', label: 'Home', icon: Home },
     { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/admin/jobs', label: 'Jobs', icon: Briefcase },
     { to: '/admin/applications', label: 'Applications', icon: FileText },
     { to: '/admin/users', label: 'Users', icon: User },
-    { to: '/admin/settings', label: 'Settings', icon: Settings },
   ];
 
   const links = user?.role === 'ADMIN' ? adminLinks : applicantLinks;
