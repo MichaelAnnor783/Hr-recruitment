@@ -23,9 +23,19 @@ const applyToJob = async (req, res, next) => {
       return res.status(404).json({ error: 'Job not found or not available' });
     }
 
-    const resumeUrl = req.file
-      ? `/uploads/resumes/${req.file.filename}`
-      : req.user.applicantProfile?.resumeUrl;
+    let resumeUrl;
+    if (req.file) {
+      if (req.file.buffer) {
+        // Vercel memoryStorage: encode file as base64 data URI
+        const mimeType = req.file.mimetype || 'application/octet-stream';
+        resumeUrl = `data:${mimeType};base64,${req.file.buffer.toString('base64')}`;
+      } else {
+        // Local/Railway diskStorage: use file path
+        resumeUrl = `/uploads/resumes/${req.file.filename}`;
+      }
+    } else {
+      resumeUrl = req.user.applicantProfile?.resumeUrl;
+    }
 
     if (!resumeUrl) {
       return res.status(400).json({ error: 'Resume is required' });
