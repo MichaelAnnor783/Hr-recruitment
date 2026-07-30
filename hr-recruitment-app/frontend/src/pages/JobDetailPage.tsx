@@ -43,7 +43,7 @@ const JobDetailPage: React.FC = () => {
       await applicationsAPI.apply(fd);
       setApplied(true); setShowForm(false);
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Failed to submit application');
+      setError(err?.response?.data?.error || err?.response?.data?.message || 'Failed to submit application');
     } finally {
       setApplying(false);
     }

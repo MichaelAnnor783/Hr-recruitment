@@ -53,11 +53,13 @@ const applyToJob = async (req, res, next) => {
     });
 
     // Notify admin
-    await sendEmail({
-      to: job.postedBy.email,
-      subject: `New Application: ${job.title}`,
-      html: `<h1>New Application</h1><p>${req.user.name} has applied for <strong>${job.title}</strong>.</p>`,
-    });
+    if (job.postedBy?.email) {
+      await sendEmail({
+        to: job.postedBy.email,
+        subject: `New Application: ${job.title}`,
+        html: `<h1>New Application</h1><p>${req.user.name} has applied for <strong>${job.title}</strong>.</p>`,
+      });
+    }
 
     // Create in-app notification
     await prisma.notification.create({
